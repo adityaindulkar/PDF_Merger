@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PDF Merger</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <h2>PDF Merger</h2>
+
+    <!-- Upload Form -->
+    <form id="uploadForm" action="/upload" method="POST" enctype="multipart/form-data">
+        <input type="file" name="pdf" accept="application/pdf" required>
+        <button type="submit">Upload</button>
+    </form>
+
+    <!-- Uploaded Files -->
+    {% if files %}
+        <h3>Uploaded Files</h3>
+        <ul id="fileList">
+            {% for f in files %}
+                <li>
+                    {{ f }}
+                    <form action="/delete-file/{{ f }}" method="POST" style="display:inline;">
+                        <button type="submit" class="red-btn">Cancel</button>
+                    </form>
+                    <br><br>
+                    <embed src="/preview-single/{{ f }}" width="90%" height="300px" type="application/pdf">
+                </li>
+            {% endfor %}
+        </ul>
+
+        <!-- Merge Button -->
+        <form action="/merge" method="POST">
+            <button type="submit">Preview Merged PDF</button>
+        </form>
+
+        <!-- Clear All Button -->
+        <form action="/clear-all" method="POST">
+            <button type="submit" class="red-btn">Clear All</button>
+        </form>
+    {% endif %}
+</body>
+</html>
